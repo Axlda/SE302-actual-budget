@@ -1,0 +1,15 @@
+# Transactions and calculated balances · Isa
+
+Drafts for the team to adapt. Agree on your own inputs and operation sequence before using these cases. See [the reference links](../README.md#design-references). Record the actual names, browser version, result and evidence from your own manual run. Use Pass, Fail, Blocked or Not run. Link a screenshot or trace for every failure or blocker and record any associated bug ID.
+
+Each case starts in a separate fresh browser context at the demo. Choose **Try the demo**. Use unique fictional names and only your own local records. Close the context after the case. Automated tests use the same starting conditions.
+
+| ID | Objective | Type | Extra preconditions and example data | Steps | Expected result | Basis | Automated | Manual actual | Manual status | Evidence |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| TC08 | Deposit increases funds | Positive · smoke | Own account, 10.00. Deposit 2.50 with unique note. | Choose Add New. Enter note and deposit, save, dismiss the next draft. | One matching saved deposit of 2.50. Balance 12.50. | 10.00 + 2.50 = 12.50. | Planned | — | Not run | — |
+| TC09 | Payment uses all available funds | Boundary · smoke | Own account, 10.00. Payment 10.00 with unique note. | Enter the payment and save. Inspect the matching row and account. | One matching payment of 10.00. Balance exactly 0.00. | 10.00 − 10.00 = 0.00. | Planned | — | Not run | — |
+| TC10 | Correct a payment | Positive | Own account, 10.00. Save a 2.00 payment with a unique note. | Verify 8.00, edit that payment to 3.50 and commit the edit. | One matching payment now shows 3.50. Balance 6.50. | An edit replaces the old amount. 10.00 − 3.50 = 6.50. | Planned | — | Not run | — |
+| TC11 | Delete only the selected entry | Positive | Own account, 10.00. Create a uniquely noted 2.00 payment. | Verify 8.00, select only the matching payment and delete it from the transaction menu. | The payment disappears, the opening entry remains and the balance returns to 10.00. | Undoing an outflow restores the opening balance. | Planned | — | Not run | — |
+| TC12 | Unmatched search | Negative | Own account, 10.00. Save a 2.00 payment with a unique note. | Confirm the row, search for an unrelated unique string, then clear the search. | Zero matching rows during the search. The original row returns after clearing and the balance remains 8.00. | A search restricts displayed rows without changing the ledger. | Planned | — | Not run | — |
+| TC13 | Payment one cent below balance | Boundary | Own account, 10.00. Unique note, payment 9.99. | Save one payment. Inspect the matching row and balance. | One payment and 0.01 left. | 10.00 − 9.99 = 0.01. | No | — | Not run | — |
+| TC14 | Payment one cent above balance | Boundary | Own account, 10.00. Unique note, payment 10.01. | Save one payment. Check whether the ledger crosses zero. | The payment is recorded and the balance is -0.01. | 10.00 − 10.01 = -0.01. Assumption that local records may track an overdraft. | No | — | Not run | — |
