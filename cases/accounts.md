@@ -1,0 +1,15 @@
+# Accounts and opening balances · Team lead
+
+Drafts for the team to adapt. Agree on your own inputs and operation sequence before using these cases. See [the reference links](../README.md#design-references). Record the actual names, browser version, result and evidence from your own manual run. Use Pass, Fail, Blocked or Not run. Link a screenshot or trace for every failure or blocker and record any associated bug ID.
+
+Each case starts in a separate fresh browser context at the demo. Choose **Try the demo**. Use unique fictional names and only your own local records. Close the context after the case. Automated tests use the same starting conditions.
+
+| ID | Objective | Type | Extra preconditions and example data | Steps | Expected result | Basis | Automated | Manual actual | Manual status | Evidence |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| TC01 | Funds above zero | Boundary · smoke | New local account, 0.01. | Save it on budget. Inspect the account and its ledger. | Balance 0.01. One deposit of 0.01 and no payment. | A positive opening amount adds funds. | Yes | — | Not run | — |
+| TC02 | Exactly zero | Boundary | New local account, 0.00. | Save it on budget. Inspect the account and its ledger. | Balance 0.00 and no transaction rows. | Zero makes no monetary change. The absence of a zero-value row is a design assumption to confirm. | Yes | — | Not run | — |
+| TC03 | Debt below zero | Boundary | New local account, -0.01. | Save it on budget. Inspect the account and its ledger. | Balance -0.01. One payment of 0.01 and no deposit. | A negative opening amount records debt. | Yes | — | Not run | — |
+| TC04 | Missing account name | Validation · smoke | New account form, empty name, 10.00. | Press Create without a name. | The form stays open and explains that the name cannot be blank. | The form displays a nonblank name rule. | Yes | — | Not run | — |
+| TC05 | Invalid balance and recovery | Validation | New named account, Off budget selected, abc then 42.00. | Submit the text, check the error, correct the balance and resubmit. | No account is saved initially. The form requires a number and retains Off budget. Correction creates the named account with 42.00 and an Off budget opening entry. | The form requires a numeric balance. Retaining valid fields is a usability assumption. | Yes | — | Not run | — |
+| TC06 | Rename an account | Positive | Own funded account, 12.00, second unused name. | Use Edit account name. Enter a new name, press Enter and reopen from the sidebar. | New name in sidebar and heading, old name absent, balance still 12.00. | Actual account rename instructions and conservation of balance. | No | — | Not run | — |
+| TC07 | Off-budget category restriction | Validation | Own off-budget account, 12.00. | Choose Add New. Dismiss the calendar, select the category cell and try to assign a category. Cancel the draft. | The category is read-only and marked Off budget. Cancel leaves the balance at 12.00. | Actual documents that off-budget transactions cannot be categorized. | No | — | Not run | — |

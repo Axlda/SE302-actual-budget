@@ -1,0 +1,20 @@
+{
+  "name": "se302-actual-budget",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SE302 functional tests of the Actual Budget demo",
+  "scripts": {
+    "test": "playwright test --project=chromium",
+    "smoke": "playwright test --project=chromium --grep @smoke",
+    "smoke:firefox": "playwright test --project=firefox --grep @smoke --reporter=list --output=evidence/firefox-results",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit",
+    "explore": "playwright codegen https://demo.actualbudget.org/",
+    "versions": "node scripts/versions.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "typescript": "7.1.2"
+  }
+}

@@ -1,0 +1,10 @@
+#!/bin/sh
+# This hook checks the target, so it also catches a branch pushed to main by mistake.
+while read -r local_ref local_sha remote_ref remote_sha
+do
+  if [ "$remote_ref" = refs/heads/main ]; then
+    echo "Push stopped. Push a feature branch and open a pull request into main." >&2
+    exit 1
+  fi
+done
+exit 0
