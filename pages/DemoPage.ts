@@ -6,6 +6,6 @@ export class DemoPage {
   async open() {
     await this.page.goto('/', { waitUntil: 'domcontentloaded' });
     await this.page.getByRole('button', { name: 'Try the demo', exact: true }).click();
-    await this.page.getByRole('button', { name: 'Add account', exact: true }).waitFor();
+    await this.page.getByRole('button', { name: 'Add account or group', exact: true }).waitFor();
   }
 }
