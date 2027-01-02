@@ -23,6 +23,34 @@ export class TransactionsPage {
   async addDeposit(note: string, amount: string) {
     await this.add(note, 'credit', amount);
   }
+    async editPayment(note: string, amount: string) {
+    const cell = this.payment(note);
+    await cell.click();
+    const input = cell.getByRole('textbox');
+    await input.fill(amount);
+    // Enter saves the amount and moves the cursor to the row below.
+    await input.press('Enter');
+  }
+
+    async deletePayment(note: string) {
+    await this.row(note).getByTestId('select').click();
+    // This exact name proves that only one row is selected.
+    await this.page.getByRole('button', { name: '1 transaction', exact: true }).click();
+    await this.page.getByRole('menu').getByRole('button', { name: 'Delete' }).click();
+    await this.page.getByRole('dialog').filter({ hasText: 'Confirm Delete' })
+      .getByRole('button', { name: 'Delete', exact: true }).click();
+  }
+    get searchBox() {
+    return this.page.getByRole('textbox', { name: 'Search', exact: true });
+  }
+
+  async search(text: string) {
+    await this.searchBox.fill(text);
+  }
+
+  async clearSearch() {
+    await this.searchBox.fill('');
+  }
 
   private async add(note: string, column: 'debit' | 'credit', amount: string) {
     await this.page.getByRole('button', { name: 'Add New', exact: true }).click();
@@ -43,3 +71,4 @@ export class TransactionsPage {
     await this.draft.waitFor({ state: 'hidden' });
   }
 }
+
