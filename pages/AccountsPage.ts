@@ -11,12 +11,13 @@ export class AccountsPage {
   get noTransactions() { return this.page.getByText('No transactions', { exact: true }); }
 
   sidebarAccount(name: string) {
-    return this.page.getByRole('link').filter({
+      return this.page.getByRole('navigation', { name: 'Sidebar' }).getByRole('row').filter({
       has: this.page.getByText(name, { exact: true }),
     });
   }
 
   async openForm() {
+    await this.page.getByRole('button', { name: 'Add account or group', exact: true }).click();
     await this.page.getByRole('button', { name: 'Add account', exact: true }).click();
     await this.form.getByRole('textbox', { name: 'Name:' }).waitFor();
   }
